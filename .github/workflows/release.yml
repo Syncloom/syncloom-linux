@@ -1,0 +1,68 @@
+name: Release
+
+# Builds the CLI and the GTK4 app for x86_64 and arm64 Linux and attaches them to the GitHub
+# release for the tag. Push a tag like v0.2.0, or run the workflow by hand with a tag name.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build and upload to (for example v0.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      # the crate depends on ../syncloom-core, so both repositories sit side by side
+      - uses: actions/checkout@v4
+        with:
+          path: syncloom-linux
+      - uses: actions/checkout@v4
+        with:
+          repository: Syncloom/syncloom-core
+          path: syncloom-core
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libgtk-4-dev libadwaita-1-dev libdbus-1-dev pkg-config cmake clang
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build
+        working-directory: syncloom-linux
+        run: cargo build --release --features gtk --bins
+
+      - name: Package
+        run: |
+          NAME="syncloom-linux-${TAG#v}-${{ matrix.arch }}"
+          mkdir -p "$NAME/bin"
+          cp syncloom-linux/target/release/syncloom syncloom-linux/target/release/syncloom-gtk "$NAME/bin/"
+          strip "$NAME"/bin/*
+          cp syncloom-linux/README.md syncloom-linux/LICENSE syncloom-linux/NOTICE syncloom-linux/assets/icon-256.png "$NAME/"
+          tar czf "$NAME.tar.gz" "$NAME"
+          sha256sum "$NAME.tar.gz" > "$NAME.tar.gz.sha256"
+          echo "ASSET=$NAME.tar.gz" >> "$GITHUB_ENV"
+
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Syncloom for Linux ${TAG#v}" --notes "Command-line client (\`syncloom\`) and GTK4/libadwaita app (\`syncloom-gtk\`). Needs GTK 4.12+ and libadwaita 1.5+ (for example Ubuntu 24.04, Fedora 40, Debian 13). Built on Ubuntu 24.04."
+          gh release upload "$TAG" "$ASSET" "$ASSET.sha256" --clobber

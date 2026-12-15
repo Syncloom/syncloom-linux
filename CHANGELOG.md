@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.2.0] - 2026-12-15
+
+### Added
+- Release workflow: GitHub Actions builds the CLI and the GTK app for x86_64 and arm64 and attaches them to the release.
+- Sharing uses the core's hybrid post-quantum (X25519 + ML-KEM-768) sealed box.
+
 ## [0.1.0] - 2026-11-02
 
 First public preview.
