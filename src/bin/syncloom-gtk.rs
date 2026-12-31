@@ -133,6 +133,7 @@ fn login_page(ctx: &Rc<Ctx>) -> adw::NavigationPage {
     let toggle = gtk::Button::builder().label("Create an account with an invite").css_classes(["flat"]).halign(gtk::Align::Center).build();
     content.append(&go);
     content.append(&toggle);
+    content.append(&gtk::Label::builder().label(concat!("Syncloom ", env!("CARGO_PKG_VERSION"))).css_classes(["dim-label", "caption"]).selectable(true).build());
 
     let registering = Rc::new(RefCell::new(false));
     {
@@ -562,7 +563,7 @@ impl Browser {
                 for p in paths {
                     let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
                     let mtime = std::fs::metadata(&p).and_then(|m| m.modified()).ok().and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok()).map(|d| d.as_millis() as i64).unwrap_or(0);
-                    let n = c.create_file_node(parent.as_deref(), &name, &NodeMeta { mtime_ms: mtime, executable: false }).await?;
+                    let n = c.create_file_node(parent.as_deref(), &name, &NodeMeta { mtime_ms: mtime, ..Default::default() }).await?;
                     c.upload_version(&n.id, None, std::fs::File::open(&p)?).await?;
                 }
                 Ok::<_, syncloom_core::Error>(())
@@ -623,6 +624,9 @@ fn settings_dialog(ctx: &Rc<Ctx>) {
     let methods = adw::PreferencesGroup::builder().title("Two-step verification").description("Add as many as you like. Any one of them signs you in. Security keys can be added in the web app.").build();
     p.add(&account);
     p.add(&methods);
+    let about = adw::PreferencesGroup::builder().title("About").build();
+    about.add(&adw::ActionRow::builder().title("Version").subtitle(env!("CARGO_PKG_VERSION")).subtitle_selectable(true).build());
+    p.add(&about);
     dialog.add(&p);
     let (ctx2, methods2, account2) = (ctx.clone(), methods.clone(), account.clone());
     glib::spawn_future_local(async move {
