@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.4.0] - 2026-12-31
+
+### Changed
+- Built with core 0.4.0: a retried upload continues the unfinished file, and names are unique within a folder.
+
 ## [0.2.0] - 2026-12-15
 
 ### Added
