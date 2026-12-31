@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.6.0] - 2026-12-31
+
+### Fixed
+- A top-level folder shared while the client is running can be opened without restarting it.
+
 ## [0.5.0] - 2026-12-31
 
 ### Changed
