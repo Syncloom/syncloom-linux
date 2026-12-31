@@ -2911,7 +2911,7 @@ dependencies = [
 
 [[package]]
 name = "syncloom-core"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "argon2",
  "base64 0.22.1",
@@ -2919,6 +2919,7 @@ dependencies = [
  "chacha20poly1305",
  "diffy",
  "fastcdc",
+ "futures-util",
  "hex",
  "hkdf",
  "ml-kem",
@@ -2942,7 +2943,7 @@ dependencies = [
 
 [[package]]
 name = "syncloom-linux"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
