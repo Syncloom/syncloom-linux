@@ -9,7 +9,7 @@ use syncloom_core::client::{Auth, Client, LoginOutcome, Node};
 use syncloom_core::node::NodeMeta;
 use syncloom_core::state::StateDb;
 use syncloom_core::sync::{SyncConfig, SyncEngine};
-use syncloom_linux::config::{self, Config};
+use syncloom_cli::config::{self, Config};
 
 const APP_ID: &str = "world.syncloom.Syncloom";
 

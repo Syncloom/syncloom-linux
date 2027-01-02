@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [semantic versioning](https://semver.org/). Syncloom is a public preview until 1.0.
 
+## [0.8.0] - 2027-01-02
+
+- `syncloom daemon` watches the sync folder: local changes upload within seconds.
+
+### Changed
+- The command-line client moved to `syncloom-cli`. The Linux download still contains it.
+
 ## [0.6.2] - 2027-01-01
 
 ### Changed
